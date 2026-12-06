@@ -72,18 +72,25 @@ const STEPS = [
 $("steps").innerHTML = STEPS.slice(0, -1).map(() => "<i><b></b></i>").join("");
 const bars = [...$("steps").querySelectorAll("b")];
 
+// A caption fades up over half a second when its step begins, on a timer rather than tied to
+// scrolling, so stopping partway never leaves it half drawn.
+let shown = -1, swap = 0;
 function caption(u) {
   let k = -1;
   STEPS.forEach(([at], i) => { if (u >= at) k = i; });
-  const el = $("caption");
-  if (k < 0) { el.style.opacity = 0; return; }
-  const [at, title, sub] = STEPS[k], next = STEPS[k + 1]?.[0] ?? 101;
-  if (!title) { el.style.opacity = 0; return; }
-  if ($("captionTitle").textContent !== title) { $("captionTitle").textContent = title; $("captionSub").textContent = sub; }
-  const a = out(seg(u, at, at + 1.6)), b = seg(u, next - 1.2, next);
-  el.style.opacity = a * (1 - b);
-  el.style.transform = `translateY(${(1 - a) * 22 - b * 10}px)`;
-  el.style.filter = `blur(${(1 - a) * 8}px)`;
+  if (k >= 0 && !STEPS[k][1]) k = -1;
+  if (k === shown) return;
+  shown = k;
+  const el = $("caption"), was = el.classList.contains("in");
+  el.classList.remove("in");
+  clearTimeout(swap);
+  if (k < 0) return;
+  swap = setTimeout(() => {
+    $("captionTitle").textContent = STEPS[k][1];
+    $("captionSub").textContent = STEPS[k][2];
+    void el.offsetWidth;
+    el.classList.add("in");
+  }, was ? 220 : 0);   // let the old caption fade out first
 }
 
 // The panel's buttons, in the panel's own points (360 wide), for the cursor.
@@ -173,7 +180,6 @@ function render(u) {
   const outro = $("outro");
   outro.style.opacity = oa * (1 - oz);
   outro.style.transform = `translateY(${(1 - oa) * 26}px) scale(${lerp(.94, 1, oa)})`;
-  outro.style.filter = `blur(${(1 - oa) * 8}px)`;
 
   // the cursor: + Add tag, then Back Up, on the Mac; Back Up on Windows
   cursor(u, small);

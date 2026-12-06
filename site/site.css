@@ -47,7 +47,10 @@ a { color: inherit; }
 .cue span { display: inline-block; animation: nudge 1.6s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(5px); } }
 
-.caption { position: absolute; left: 8vw; top: 26vh; max-width: 620px; pointer-events: none; }
+.caption { position: absolute; left: 8vw; top: 26vh; max-width: 620px; pointer-events: none;
+  opacity: 0; transform: translateY(10px); transition: opacity .22s ease, transform .22s ease; }
+.caption.in { opacity: 1; transform: none; transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .caption, .caption.in { transform: none; } }
 .caption h2 { font-size: clamp(36px, 5vw, 72px); line-height: 1.04; letter-spacing: -.03em; margin: 0 0 14px; }
 .caption p { color: var(--sub); font-size: clamp(16px, 1.5vw, 20px); margin: 0; max-width: 40ch; }
 
