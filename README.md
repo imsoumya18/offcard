@@ -6,6 +6,8 @@
 
 **Back up your Sony camera card, sorted by day. Merge brackets into HDR.**
 
+[**imsoumya18.github.io/offcard**](https://imsoumya18.github.io/offcard/)
+
 [![Latest version](https://img.shields.io/github/v/release/imsoumya18/offcard?label=version&color=48484a)](https://github.com/imsoumya18/offcard/releases/latest)
 [![Platforms](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-48484a)](#install)
 [![License: MIT](https://img.shields.io/github/license/imsoumya18/offcard?color=48484a)](LICENSE)
