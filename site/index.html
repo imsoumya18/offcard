@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>offcard: back up your Sony camera card</title>
+<meta name="description" content="A free menu bar app for Mac and tray app for Windows that backs up your Sony camera card: only what's new, sorted by day, and checked byte for byte before you format.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="offcard">
+<meta property="og:description" content="Back up your Sony camera card, sorted by day, and checked byte for byte before you format.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<!-- The menu bar: the site's navigation, and offcard's own place on a Mac. -->
+<header class="menubar" id="menubar">
+  <a class="app" href="#top"><img src="assets/icon-256.png" alt="">offcard</a>
+  <nav class="menus">
+    <a href="#how" data-jump="8">How it works</a>
+    <a href="#install">Install</a>
+    <a href="#faq">Questions</a>
+    <a href="https://github.com/imsoumya18/offcard" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <span class="sp"></span>
+  <span class="status" id="trayicon" aria-hidden="true"></span>
+  <svg class="glyph wifi" width="17" height="13" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 8 Q14 -1 25 8"/><path d="M7.5 12.5 Q14 7 20.5 12.5"/><circle cx="14" cy="17.5" r="1.8" fill="currentColor" stroke="none"/></svg>
+  <span class="clock" id="clock"></span>
+</header>
+
+<!-- The story: the page is the desktop, and scrolling plays offcard on it. -->
+<section class="story" id="top">
+  <div class="stage" id="stage">
+    <div class="wall" id="wall"></div>
+
+    <div class="hero" id="hero">
+      <h1>Your Sony card, backed up and checked.</h1>
+      <p>A menu bar app for Mac and a tray app for Windows. It copies only what's new, sorts it by day, and tells you when the card is safe to format.</p>
+      <div class="ctas"><a class="primary" href="#install">Install</a><a class="quiet" href="#how" data-jump="8">See how it works</a></div>
+      <div class="meta">Free and open source · <span class="version">v0.15.1</span></div>
+      <div class="cue">Scroll to put a card in <span>↓</span></div>
+    </div>
+
+    <div class="caption" id="caption"><h2 id="captionTitle"></h2><p id="captionSub"></p></div>
+
+    <div class="cam" id="cam">
+    <svg class="card" id="card" viewBox="0 0 260 340" aria-hidden="true">
+      <defs><linearGradient id="cardFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4b51"/><stop offset="1" stop-color="#26272b"/></linearGradient></defs>
+      <path d="M24 0H190L260 70V316Q260 340 236 340H24Q0 340 0 316V24Q0 0 24 0Z" fill="url(#cardFill)" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+      <g fill="#c9a24a" opacity=".9"><rect x="34" y="16" width="16" height="44" rx="3"/><rect x="62" y="16" width="16" height="44" rx="3"/><rect x="90" y="16" width="16" height="44" rx="3"/><rect x="118" y="16" width="16" height="44" rx="3"/><rect x="146" y="16" width="16" height="44" rx="3"/></g>
+      <text x="130" y="200" text-anchor="middle" font-size="40" font-weight="700" fill="#e5e5ea" font-family="-apple-system, system-ui, sans-serif">SanDisk</text>
+      <text x="130" y="244" text-anchor="middle" font-size="24" font-weight="600" fill="#8e8e93" font-family="-apple-system, system-ui, sans-serif">SDXC 128 GB</text>
+    </svg>
+
+    <div class="files finder" id="finder" aria-hidden="true"></div>
+    <div class="files explorer" id="explorer" aria-hidden="true"></div>
+
+    <div class="panel mac" id="macPanel"><img id="macImg" src="assets/mac/ready.webp" alt="The offcard panel on a Mac"><i class="glint" id="glint"></i><i class="press" id="macPress"></i></div>
+    <div class="panel win" id="winPanel"><img id="winImg" src="assets/win/ready.webp" alt="The offcard panel on Windows"><i class="press" id="winPress"></i></div>
+
+    <div class="taskbar" id="taskbar" aria-hidden="true">
+      <div class="apps"><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="status" id="tasktray"></span>
+      <span class="tclock" id="tclock"></span>
+    </div>
+    </div>
+
+    <div class="outro" id="outro"><img src="assets/icon-256.png" alt=""><b>offcard<span>.</span></b><p>Card backup and HDR merge for Sony cameras.</p></div>
+
+    <svg class="cursor" id="cursor" width="22" height="32" viewBox="0 0 34 50" aria-hidden="true"><path d="M3 3 L3 39 L12 31 L18 46 L24 43 L18 29 L30 29 Z" fill="#000" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>
+
+    <div class="steps" id="steps" aria-hidden="true"></div>
+  </div>
+</section>
+
+<main class="after">
+  <section class="install" id="install">
+    <h2>Install in one line</h2>
+    <div class="tabs" role="tablist"><button class="on" data-os="mac" role="tab">Mac &amp; Linux</button><button data-os="win" role="tab">Windows</button></div>
+    <div class="cmd"><code id="line">curl -fsSL https://raw.githubusercontent.com/imsoumya18/offcard/main/install.sh | bash</code><button id="copy">Copy</button></div>
+    <p class="note" id="where">Paste into Terminal. macOS 14 or later, Apple silicon or Intel.</p>
+    <p class="note">Or download it from the <a href="https://github.com/imsoumya18/offcard/releases/latest" target="_blank" rel="noopener">latest release</a>.</p>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>Questions</h2>
+    <details><summary>Which cameras does it work with?</summary><p>Sony Alpha and ZV cameras. offcard recognises a Sony card by its folders, so other brands aren't supported yet.</p></details>
+    <details><summary>Why a command instead of a download button?</summary><p>Apps downloaded in a browser get a security warning unless they're signed with a paid developer account. The command installs the same app without that warning. You can also download it from the latest release.</p></details>
+    <details><summary>Does it change anything on the card?</summary><p>No. It only reads the card. Formatting is up to you, in the camera, once offcard says it's safe.</p></details>
+    <details><summary>Does it copy files I already have?</summary><p>No. offcard matches each file on the card with your backup by its content, so files you've already copied, even renamed ones, are skipped.</p></details>
+    <details><summary>Can I copy only some files?</summary><p>Yes. Back Up copies everything new by default. Its ⌄ menu has Photos Only, Videos Only and Choose Files, where you pick days or single files from small previews. Files you leave out stay on the card and show as new next time.</p></details>
+    <details><summary>Does it work on Linux?</summary><p>Yes. On Linux, offcard opens in your browser with the same backup, check and HDR Merge, but without tags or picking files for now.</p></details>
+    <details><summary>Where do my photos go?</summary><p>To any folder you choose: on an external drive, on your computer, or on a network drive. offcard makes a folder for each day inside it.</p></details>
+    <details><summary>Does anything leave my computer?</summary><p>No. There's no account and no cloud. offcard only goes online to check GitHub for a newer version.</p></details>
+    <details><summary>How do I update?</summary><p>Click ⋯ in the panel, then Check for Updates. offcard downloads the new version and restarts itself.</p></details>
+  </section>
+
+  <footer><span><span class="version">v0.15.1</span> · MIT License</span><a href="https://github.com/imsoumya18/offcard" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/imsoumya18/offcard/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What's new</a><a href="https://github.com/imsoumya18/offcard/issues" target="_blank" rel="noopener">Report a problem</a></footer>
+</main>
+
+<script src="site.js"></script>
+</body>
+</html>
